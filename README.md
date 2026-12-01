@@ -1,17 +1,32 @@
-# DMARC Lab
+# Laboratorio DMARC (PP02) · de p=none a p=reject sin perder correo real
 
-Takes a domain from `p=none` to `p=reject` without losing legitimate email.
+Herramienta y caso de estudio para llevar un dominio de `p=none` a `p=reject` por etapas: lee los reportes agregados DMARC (RUA), arma el inventario de remitentes y genera el plan con el registro DNS exacto de cada etapa y el plan de vuelta atrás.
 
-- Reads DMARC aggregate (RUA) reports in `.xml`, `.gz` or `.zip`, with a hardened parser (defusedxml, no DTDs, 20 MB limit).
-- Builds a sender inventory (aligned / needs fixing / spoofing) by provider.
-- Generates a six-stage plan with the exact DNS TXT record for each stage, the rule to advance and a rollback plan.
+Demo desplegada (datos ficticios): https://pp02-dmarc-lab.vercel.app · en español: https://pp02-dmarc-lab.vercel.app/es/
 
-The published page is a **demo with fictional data** (`ortega-lane.test`, RFC 5737 IPs).
+> **Es una demo**: el dominio `ortega-lane.test` y el bufete son inventados, y las IP son de rangos de documentación (RFC 5737). No se usaron datos de ningún cliente.
 
+![Escritorio claro](docs/capturas/escritorio-claro.png)
+![Móvil oscuro](docs/capturas/movil-oscuro.png)
+
+## Qué hace
+- **Lector RUA endurecido**: XML, `.gz` y `.zip` con defusedxml (sin DTD ni entidades externas), límite de 20 MB descomprimido y zip con un solo XML.
+- **Inventario de remitentes** por proveedor (Google Workspace, Mailchimp, SendGrid, Amazon SES…): alineado, por corregir o suplantación.
+- **Plan de 6 etapas**: observar → corregir → cuarentena 25 % → 100 % → rechazo 25 % → 100 %, cada una con su TXT y la regla para avanzar (≥ 98 % del correo legítimo alineado durante 14 días).
+
+## Resultados medidos
+| Prueba | Resultado |
+|---|---|
+| Pruebas unitarias (lector, XXE, gz/zip, límites, inventario, plan, contraste) | 20/20 OK |
+| Lighthouse móvil | Rendimiento 100 · Accesibilidad 100 · SEO 100 ([docs/lighthouse](docs/lighthouse)) |
+| Cabeceras | CSP estricta, HSTS, nosniff, frame DENY |
+
+## Cómo correrlo
 ```
+pip install defusedxml
 python scripts/seed_demo.py
 python scripts/build_site.py
 python -m unittest discover -s tests -t .
 ```
 
-Author: Jeremy López · Jeiperd Solutions. Español: [README.es.md](README.es.md).
+Autor: Jeremy López · Jeiperd Solutions · English: [README.en.md](README.en.md) · Licencia MIT

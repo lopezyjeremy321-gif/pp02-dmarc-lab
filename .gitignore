@@ -1,8 +1,11 @@
-__pycache__/
+﻿__pycache__/
 *.pyc
 .venv/
-site/
+.vercel/
+site/.vercel/
 data/*
 !data/.gitkeep
 .env
 .env.*
+.vercel
+.env*

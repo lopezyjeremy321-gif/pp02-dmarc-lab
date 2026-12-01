@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://pp02-dmarc-lab.vercel.app/sitemap.xml
