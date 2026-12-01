@@ -1,0 +1,167 @@
+/* Hallmark · pre-emit critique: P4 H4 E3 S3 R4 V4 · weakest: E, la pista de etapas carga la historia; tabla e informe la sostienen · shape: case-study page · states: 6 · contrast: pass */
+/* Laboratorio DMARC. Tokens en 3 capas: primitivos -> semánticos -> componentes.
+   Claro y oscuro se componen por separado. Sin hex crudo fuera de la capa 1. */
+
+@font-face { font-family: "Chakra Petch"; font-weight: 700; font-style: normal; font-display: swap;
+  src: url("fonts/ChakraPetch-700.woff2") format("woff2"); }
+@font-face { font-family: "IBM Plex Sans"; font-weight: 400; font-style: normal; font-display: swap;
+  src: url("fonts/IBMPlexSans-400.woff2") format("woff2"); }
+@font-face { font-family: "IBM Plex Sans"; font-weight: 700; font-style: normal; font-display: swap;
+  src: url("fonts/IBMPlexSans-700.woff2") format("woff2"); }
+@font-face { font-family: "JetBrains Mono"; font-weight: 400; font-style: normal; font-display: swap;
+  src: url("fonts/JetBrainsMono-400.woff2") format("woff2"); }
+
+/* ───────── Capa 1 · primitivos ───────── */
+:root {
+  --sand-0: #fffdf7;
+  --sand-50: #f6f1e4;
+  --sand-100: #ece4cf;
+  --line-200: #d9ceb2;
+  --line-500: #7d7155;
+  --ink-900: #1d1a14;
+  --ink-600: #4f4836;
+  --signal-700: #b3260f;
+  --signal-100: #fbe3dc;
+  --amber-700: #8a5600;
+  --amber-100: #fbecc9;
+  --teal-700: #0b6a5b;
+  --teal-100: #d7efe9;
+  --night-950: #0f0e0b;
+  --night-900: #171511;
+  --night-850: #201d17;
+  --night-700: #393327;
+  --night-500: #8e8366;
+  --cream-50: #f3ecdb;
+  --cream-400: #c5b996;
+  --signal-300: #ff8f73;
+  --signal-950: #3d1810;
+  --amber-300: #f2b84b;
+  --amber-950: #3a2a0a;
+  --teal-300: #5fd1bb;
+  --teal-950: #0c2e28;
+  --font-display: "Chakra Petch", "Segoe UI", system-ui, sans-serif;
+  --font-sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+}
+
+/* ───────── Capa 2 · semánticos (claro) ───────── */
+:root {
+  color-scheme: light;
+  --bg: var(--sand-50);
+  --surface: var(--sand-0);
+  --surface-2: var(--sand-100);
+  --border: var(--line-200);
+  --border-strong: var(--line-500);
+  --fg: var(--ink-900);
+  --fg-muted: var(--ink-600);
+  --bad: var(--signal-700);
+  --bad-bg: var(--signal-100);
+  --warn: var(--amber-700);
+  --warn-bg: var(--amber-100);
+  --good: var(--teal-700);
+  --good-bg: var(--teal-100);
+  --focus: var(--signal-700);
+  --action-bg: var(--ink-900);
+  --action-fg: var(--sand-0);
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: var(--night-950);
+  --surface: var(--night-900);
+  --surface-2: var(--night-850);
+  --border: var(--night-700);
+  --border-strong: var(--night-500);
+  --fg: var(--cream-50);
+  --fg-muted: var(--cream-400);
+  --bad: var(--signal-300);
+  --bad-bg: var(--signal-950);
+  --warn: var(--amber-300);
+  --warn-bg: var(--amber-950);
+  --good: var(--teal-300);
+  --good-bg: var(--teal-950);
+  --focus: var(--amber-300);
+  --action-bg: var(--cream-50);
+  --action-fg: var(--night-950);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: var(--night-950);
+    --surface: var(--night-900);
+    --surface-2: var(--night-850);
+    --border: var(--night-700);
+    --border-strong: var(--night-500);
+    --fg: var(--cream-50);
+    --fg-muted: var(--cream-400);
+    --bad: var(--signal-300);
+    --bad-bg: var(--signal-950);
+    --warn: var(--amber-300);
+    --warn-bg: var(--amber-950);
+    --good: var(--teal-300);
+    --good-bg: var(--teal-950);
+    --focus: var(--amber-300);
+    --action-bg: var(--cream-50);
+    --action-fg: var(--night-950);
+  }
+}
+
+/* ───────── Capa 3 · componentes ───────── */
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; animation: none !important; } }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 400 1rem/1.6 var(--font-sans); }
+a { color: inherit; text-underline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+.skip { position: absolute; left: -999px; top: 0; background: var(--action-bg); color: var(--action-fg); padding: .6rem 1rem; }
+.skip:focus { left: 1rem; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 1.25rem; }
+
+header.top { display: flex; justify-content: space-between; align-items: center; padding: 1rem 0; gap: 1rem; }
+.brand { font: 700 1rem/1 var(--font-display); letter-spacing: .08em; text-transform: uppercase; }
+.demo-tag { font: 400 .78rem/1 var(--font-mono); border: 1px solid var(--border-strong); padding: .35rem .6rem; border-radius: 999px; color: var(--fg-muted); }
+.theme-btn { font: inherit; background: var(--surface); color: var(--fg); border: 1px solid var(--border-strong); border-radius: 999px; padding: .45rem .9rem; min-height: 44px; cursor: pointer; }
+
+.hero { padding: 3.5rem 0 2rem; }
+.kicker { font: 400 .8rem/1 var(--font-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--bad); }
+h1 { font: 700 clamp(2.4rem, 7vw, 5.2rem)/0.95 var(--font-display); letter-spacing: -.01em; margin: .9rem 0 1.2rem; max-width: 15ch; }
+h1 .strike { text-decoration: line-through; text-decoration-thickness: .08em; color: var(--fg-muted); }
+.lede { font-size: 1.15rem; color: var(--fg-muted); max-width: 62ch; }
+h2 { font: 700 clamp(1.5rem, 3.4vw, 2.3rem)/1.05 var(--font-display); margin: 0 0 .8rem; }
+section { padding: 2.6rem 0; border-top: 1px solid var(--border); }
+
+.track { list-style: none; padding: 0; display: grid;grid-template-columns: repeat(6, 1fr); gap: .5rem; margin-top: 1.6rem; counter-reset: st; }
+.stage { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: .9rem .8rem; min-height: 128px; position: relative; }
+.stage::before { counter-increment: st; content: "0" counter(st); font: 400 .72rem/1 var(--font-mono); color: var(--fg-muted); }
+.stage h3 { font: 700 1rem/1.15 var(--font-display); margin: .5rem 0 .35rem; }
+.stage p { font-size: .82rem; color: var(--fg-muted); margin: 0; }
+.stage.done { border-color: var(--good); }
+.stage.now { border: 2px solid var(--bad); background: var(--bad-bg); }
+.pill { display: inline-block; font: 400 .72rem/1 var(--font-mono); padding: .3rem .5rem; border-radius: 999px; margin-top: .55rem; }
+.pill.good { background: var(--good-bg); color: var(--good); }
+.pill.bad { background: var(--bad-bg); color: var(--bad); }
+.pill.warn { background: var(--warn-bg); color: var(--warn); }
+
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: .8rem; margin-top: 1.4rem; }
+.stat { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 1.1rem; }
+.stat .n { font: 700 2.4rem/1 var(--font-display); }
+.stat .l { color: var(--fg-muted); font-size: .9rem; margin-top: .35rem; }
+
+table { width: 100%; border-collapse: collapse; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; font-size: .93rem; }
+th, td { text-align: left; padding: .7rem .8rem; border-bottom: 1px solid var(--border); vertical-align: top; }
+th { font: 700 .78rem/1.2 var(--font-mono); text-transform: uppercase; letter-spacing: .06em; color: var(--fg-muted); background: var(--surface-2); }
+td.num { font-family: var(--font-mono); white-space: nowrap; }
+.table-wrap { overflow-x: auto; }
+
+pre, code { font-family: var(--font-mono); }
+pre { background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: .8rem 1rem; overflow-x: auto; font-size: .85rem; }
+.cols { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 1.6rem; }
+.note { font-size: .88rem; color: var(--fg-muted); }
+.cta { display: inline-block; background: var(--action-bg); color: var(--action-fg); text-decoration: none; padding: .85rem 1.3rem; border-radius: 999px; font-weight: 700; min-height: 44px; }
+footer { padding: 2rem 0 3rem; color: var(--fg-muted); font-size: .88rem; border-top: 1px solid var(--border); }
+
+@media (max-width: 820px) {
+  .track { grid-template-columns: repeat(2, 1fr); }
+  .cols { grid-template-columns: 1fr; }
+}
