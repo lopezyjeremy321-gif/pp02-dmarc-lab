@@ -11,6 +11,7 @@ Python: `D:\ClaudeBrain\Videos\Hacer Dinero Digital\proyectos\jeiperd-core\.venv
 | Construir sitio | `python scripts/build_site.py` → `site/` (EN en `/`, ES en `/es/`) |
 | Pruebas | `python -m unittest discover -s tests -t .` |
 | Ver local | `python -m http.server 4302 -d site` (rango de puertos de este proyecto: 4300–4309) |
+| Desplegar | `python scripts/build_site.py` y `git push` a `main`: Vercel (proyecto `pp02-dmarc-lab`, Root Directory `site`) despliega solo desde GitHub `lopezyjeremy321-gif/pp02-dmarc-lab` |
 
 ## Reglas
 - Los reportes RUA vienen de terceros: siempre por `dmarc_lab.rua` (defusedxml, `forbid_dtd=True`, límite 20 MB, zip con un solo XML). Nunca `xml.etree` directo.
