@@ -111,10 +111,10 @@ def page(lang, data):
 <div class="stat"><div class="n">{s['legit_aligned_ratio']:.0%}</div><div class="l">{t['s_ok']}</div></div>
 <div class="stat"><div class="n">{s['suspicious_messages']:,}</div><div class="l">{t['s_spoof']}</div></div>
 <div class="stat"><div class="n">{len(plan['fix_first'])}</div><div class="l">{t['s_fix']}</div></div></div></section>
-<section aria-labelledby="h-inv"><h2 id="h-inv">{t['h_inv']}</h2><div class="table-wrap"><table>
+<section aria-labelledby="h-inv"><h2 id="h-inv">{t['h_inv']}</h2><div class="table-wrap" tabindex="0" role="region" aria-label="{t['h_inv']} · {'tabla' if lang == 'es' else 'table'}"><table>
 <thead><tr><th scope="col">{t['c_sender']}</th><th scope="col">{t['c_ips']}</th><th scope="col">{t['c_vol']}</th><th scope="col">{t['c_al']}</th><th scope="col">{t['c_st']}</th></tr></thead>
 <tbody>{rows}</tbody></table></div></section>
-<section aria-labelledby="h-dns"><div class="cols"><div><h2 id="h-dns">{t['h_dns']}</h2><pre><code>_dmarc.ortega-lane.test  TXT  "{escape(now['dns_txt'])}"</code></pre></div>
+<section aria-labelledby="h-dns"><div class="cols"><div><h2 id="h-dns">{t['h_dns']}</h2><pre tabindex="0"><code>_dmarc.ortega-lane.test  TXT  "{escape(now['dns_txt'])}"</code></pre></div>
 <div><h2>{t['h_rb']}</h2><p>{escape(plan['rollback']) if lang == 'es' else 'If any legitimate email gets rejected, step back one stage (lower pct or return to quarantine) and fix that sender.'}</p></div></div></section>
 <section aria-labelledby="h-how"><h2 id="h-how">{t['h_how']}</h2><ol>{how}</ol><p><a class="cta" href="https://cal.com/viralclip-studio/15min">{t['cta']}</a></p></section>
 </main><footer class="wrap"><p>{t['foot']}</p><p>Jeremy López · Jeiperd Solutions</p></footer>
@@ -154,3 +154,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+    import seo  # SEO: og/twitter/JSON-LD que falten (scripts/seo.py)
+    print("SEO completado en", seo.completar(ROOT), "páginas")

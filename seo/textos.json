@@ -1,0 +1,10 @@
+{
+  "/": {
+    "title": "DMARC p=none to p=reject case study, without breaking email",
+    "description": "Case study with fictional data: how a law firm domain with 9 senders moves from p=none to p=reject in stages, with sender fixes and a rollback plan."
+  },
+  "/es/": {
+    "title": "Caso DMARC: de p=none a p=reject sin romper el correo",
+    "description": "Caso de estudio con datos ficticios: cómo el dominio de un bufete con 9 remitentes pasa de p=none a p=reject por etapas, con plan de vuelta atrás."
+  }
+}
