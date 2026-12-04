@@ -13,13 +13,13 @@
 
 /* ───────── Capa 1 · primitivos ───────── */
 :root {
-  --sand-0: #fffdf7;
-  --sand-50: #f6f1e4;
-  --sand-100: #ece4cf;
-  --line-200: #d9ceb2;
-  --line-500: #7d7155;
-  --ink-900: #1d1a14;
-  --ink-600: #4f4836;
+  --sand-0: #ffffff;
+  --sand-50: #f1f3f4;
+  --sand-100: #e3e7ea;
+  --line-200: #ccd3d8;
+  --line-500: #66707a;
+  --ink-900: #161a1d;
+  --ink-600: #46505a;
   --signal-700: #b3260f;
   --signal-100: #fbe3dc;
   --amber-700: #8a5600;

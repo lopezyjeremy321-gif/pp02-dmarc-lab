@@ -18,11 +18,10 @@ BASE_URL = "https://pp02-dmarc-lab.vercel.app"
 T = {
     "en": {
         "lang": "en", "dir": "", "other": "/es/", "other_label": "Español",
-        "title": "DMARC Lab: from p=none to p=reject without breaking email",
-        "desc": "Case study with fictional data: how a 9-sender law firm domain goes from p=none to p=reject in stages, with a rollback plan.",
+        "title": "DMARC to p=reject case study for law firms | Jeiperd",
+        "desc": "Case study with fictional data: a 9-sender law firm domain moves from DMARC p=none to p=reject in stages, with a rollback plan. Book a 15-min call.",
         "skip": "Skip to content", "demo": "Demo · fictional data", "theme": "Dark / light",
-        "kicker": "Email security · case study",
-        "h1": 'From <span class="strike">p=none</span> to p=reject without losing a single real email',
+        "h1": 'Moving DMARC from <span class="strike">p=none</span> to p=reject without losing legitimate email',
         "lede": "Most domains publish DMARC and stop at p=none, so anyone can still send email pretending to be them. This lab reads the aggregate reports, finds every legitimate sender, fixes them, and only then tightens the policy, stage by stage.",
         "h_track": "Six stages, each with a rule to move on",
         "h_stats": "What the reports show",
@@ -38,11 +37,10 @@ T = {
     },
     "es": {
         "lang": "es", "dir": "../", "other": "/", "other_label": "English",
-        "title": "Laboratorio DMARC: de p=none a p=reject sin romper el correo",
-        "desc": "Caso de estudio con datos ficticios: cómo el dominio de un bufete con 9 remitentes pasa de p=none a p=reject por etapas, con plan de vuelta atrás.",
+        "title": "Caso DMARC hasta p=reject para bufetes | Jeiperd",
+        "desc": "Caso con datos ficticios: el dominio de un bufete con 9 remitentes pasa de DMARC p=none a p=reject por etapas, con vuelta atrás. Agenda 15 minutos.",
         "skip": "Saltar al contenido", "demo": "Demo · datos ficticios", "theme": "Oscuro / claro",
-        "kicker": "Seguridad de correo · caso de estudio",
-        "h1": 'De <span class="strike">p=none</span> a p=reject sin perder un solo correo real',
+        "h1": 'Pasar DMARC de <span class="strike">p=none</span> a p=reject sin perder correo legítimo',
         "lede": "La mayoría de los dominios publica DMARC y se queda en p=none: cualquiera puede seguir enviando correo haciéndose pasar por ellos. Este laboratorio lee los reportes, encuentra a cada remitente legítimo, lo corrige y solo entonces endurece la política, etapa por etapa.",
         "h_track": "Seis etapas, cada una con su regla para avanzar",
         "h_stats": "Lo que muestran los reportes",
@@ -104,7 +102,7 @@ def page(lang, data):
 <div class="wrap"><header class="top"><span class="brand">DMARC Lab</span><span class="demo-tag">{t['demo']}</span>
 <nav><a href="{t['other']}" lang="{'en' if lang == 'es' else 'es'}">{t['other_label']}</a> <button class="theme-btn" type="button" id="theme">{t['theme']}</button></nav></header></div>
 <main id="main" class="wrap">
-<div class="hero"><p class="kicker">{t['kicker']}</p><h1>{t['h1']}</h1><p class="lede">{t['lede']}</p></div>
+<div class="hero"><h1>{t['h1']}</h1><p class="lede">{t['lede']}</p></div>
 <section aria-labelledby="h-track"><h2 id="h-track">{t['h_track']}</h2><ol class="track">{stages}</ol></section>
 <section aria-labelledby="h-stats"><h2 id="h-stats">{t['h_stats']}</h2><div class="stats">
 <div class="stat"><div class="n">{s['total_messages']:,}</div><div class="l">{t['s_msgs']}</div></div>

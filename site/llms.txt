@@ -1,10 +1,10 @@
-# DMARC p=none to p=reject case study, without breaking email
+# DMARC to p=reject case study for law firms
 
-> Case study with fictional data: how a law firm domain with 9 senders moves from p=none to p=reject in stages, with sender fixes and a rollback plan.
+> Case study with fictional data: a 9-sender law firm domain moves from DMARC p=none to p=reject in stages, with a rollback plan. Book a 15-min call.
 
 ## Pages
-- [DMARC p=none to p=reject case study, without breaking email](https://pp02-dmarc-lab.vercel.app/): Case study with fictional data: how a law firm domain with 9 senders moves from p=none to p=reject in stages, with sender fixes and a rollback plan.
-- [Caso DMARC: de p=none a p=reject sin romper el correo](https://pp02-dmarc-lab.vercel.app/es/): Caso de estudio con datos ficticios: cómo el dominio de un bufete con 9 remitentes pasa de p=none a p=reject por etapas, con plan de vuelta atrás.
+- [DMARC to p=reject case study for law firms | Jeiperd](https://pp02-dmarc-lab.vercel.app/): Case study with fictional data: a 9-sender law firm domain moves from DMARC p=none to p=reject in stages, with a rollback plan. Book a 15-min call.
+- [Caso DMARC hasta p=reject para bufetes | Jeiperd](https://pp02-dmarc-lab.vercel.app/es/): Caso con datos ficticios: el dominio de un bufete con 9 remitentes pasa de DMARC p=none a p=reject por etapas, con vuelta atrás. Agenda 15 minutos.
 
 ## About
 - Built and operated by Jeiperd Solutions (Jeremy López, Dominican Republic). All services and case studies: https://jeiperd-servicios.vercel.app/all-services/
