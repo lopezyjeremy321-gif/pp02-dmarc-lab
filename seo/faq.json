@@ -23,6 +23,182 @@
     {
       "q": "Is ortega-lane.test a real client domain?",
       "a": "No. It is a demo with fictional data, using the domain ortega-lane.test and documentation IP ranges; it is not a client project."
+    },
+    {
+      "q": "What is DMARC in simple terms?",
+      "a": "It is a DNS record where a domain owner tells mail providers what to do with messages that claim to come from the domain but do not pass aligned SPF or DKIM, and where to send reports."
+    },
+    {
+      "q": "What is the difference between p=none, p=quarantine and p=reject in DMARC?",
+      "a": "With p=none you only observe and failing mail is still delivered; p=quarantine asks receivers to treat it as suspicious, usually sending it to spam; p=reject asks them to refuse it."
+    },
+    {
+      "q": "Why doesn't having DMARC at p=none protect my domain from spoofing?",
+      "a": "Because p=none asks receivers to do nothing with failing mail: anyone can keep sending email pretending to be your domain. It is for observing, not blocking."
+    },
+    {
+      "q": "What does it mean for an email to be aligned in DMARC?",
+      "a": "That the visible sender domain (From) matches the domain signing with DKIM or the domain passing SPF. Passing SPF or DKIM with some other domain is not enough for DMARC."
+    },
+    {
+      "q": "What is the difference between SPF and DKIM?",
+      "a": "SPF says which servers may send mail for a domain; DKIM adds a cryptographic signature to the message that the receiver checks against a key published in DNS. DMARC builds on both."
+    },
+    {
+      "q": "Why can a service like Mailchimp pass SPF and still fail DMARC?",
+      "a": "Because it often passes SPF with the provider's own domain, not yours, so there is no alignment. In the demo, Mailchimp had 0% aligned mail."
+    },
+    {
+      "q": "What is a DMARC aggregate report, or RUA?",
+      "a": "It is an XML file that mail providers send to the domain summarizing what they received: which IPs sent, how many messages and whether they passed SPF, DKIM and DMARC. It does not include email content."
+    },
+    {
+      "q": "How do I start receiving DMARC reports for my domain?",
+      "a": "By publishing a TXT record at _dmarc.your-domain with p=none and an rua=mailto: address to receive them. That is exactly the record for the plan's observe stage."
+    },
+    {
+      "q": "What is pct=25 for in a DMARC record?",
+      "a": "It asks receivers to apply the policy to only part of the failing mail. If something breaks, only a fraction is affected and you roll back by lowering a number."
+    },
+    {
+      "q": "What do adkim=s and aspf=s mean in the final DMARC stage?",
+      "a": "They turn on strict alignment: the DKIM or SPF domain must exactly match the sender's domain, with no subdomains accepted. The plan only adds them in the final 100% reject stage."
+    },
+    {
+      "q": "What are the six stages to go from p=none to p=reject?",
+      "a": "Observe, fix, quarantine at 25%, quarantine at 100%, reject at 25% and reject at 100%. Each has its own TXT record and a rule for moving forward."
+    },
+    {
+      "q": "How long does it take in total to bring a domain to p=reject?",
+      "a": "There is no fixed date: each stage moves on only when it meets its rule, and several need 14 days of clean data. It depends mostly on how long each sender takes to fix."
+    },
+    {
+      "q": "How do you fix a sender marked as needs fixing in the inventory?",
+      "a": "By configuring SPF or DKIM so it aligns with your domain, usually by turning on that provider's domain authentication so it signs DKIM with your domain. That is the plan's fix stage."
+    },
+    {
+      "q": "How does the lab tell spoofing apart from a legitimate but misconfigured sender?",
+      "a": "If the provider is not recognized and none of its mail is aligned, it is marked spoofing; a known provider below 98% aligned is marked needs fixing; from 98% up, aligned."
+    },
+    {
+      "q": "Which email sending services does the DMARC inventory recognize?",
+      "a": "Google Workspace, Microsoft 365, Zoho Mail, Mailchimp, SendGrid, Amazon SES, HubSpot, QuickBooks, Stripe and Mailgun, identified by the domains that sign DKIM or pass SPF."
+    },
+    {
+      "q": "Does this DMARC plan work if my email is on Microsoft 365 instead of Google Workspace?",
+      "a": "Yes, the inventory recognizes Microsoft 365 just like Google Workspace, and the stages are the same: what changes is how DKIM is set up in each provider."
+    },
+    {
+      "q": "What did the DMARC reports for the demo domain show?",
+      "a": "3,752 messages analyzed, 73% of legitimate mail aligned, 77 spoofing messages from two unknown IPs and 2 senders to fix. The data is fictional."
+    },
+    {
+      "q": "Why can't the demo domain move to quarantine yet at 73% aligned?",
+      "a": "Because the rule requires at least 98% of legitimate mail aligned for 14 days. At 73%, moving to quarantine would send real Mailchimp and QuickBooks mail to spam."
+    },
+    {
+      "q": "Why is the threshold to move forward 98% aligned rather than 100%?",
+      "a": "To leave room for forwarded mail, which sometimes loses alignment even when the sender is set up correctly. Requiring 100% could leave the domain stuck at p=none."
+    },
+    {
+      "q": "Why can email forwarding make SPF fail?",
+      "a": "Because when forwarded, the message leaves from a server that is not in your SPF. DKIM usually survives if the message is not modified, which is why each sender should sign aligned DKIM."
+    },
+    {
+      "q": "Is it safe to open DMARC reports that arrive from any sender?",
+      "a": "They need careful handling, because an XML file with entities can read files or crash the process. The lab's reader uses defusedxml with no DTD or external entities and enforces size limits."
+    },
+    {
+      "q": "How does the report reader protect against a compression bomb?",
+      "a": "It caps each report at 20 MB uncompressed and only accepts a zip with a single XML inside, so a small file cannot balloon until it fills memory."
+    },
+    {
+      "q": "Does the DMARC lab upload my reports to any server?",
+      "a": "No. The demo is a static site with no server that processes nobody's data online; real reports are analyzed locally or on the client's machine."
+    },
+    {
+      "q": "Is the DMARC lab open source, and can I run it myself?",
+      "a": "Yes, the code is MIT licensed and runs on Python; it only needs defusedxml. The repository includes the scripts to generate the demo and the tests."
+    },
+    {
+      "q": "Which mail providers do the demo reports come from?",
+      "a": "They are fictional reports in the format of Google, Outlook and Yahoo, as XML, .gz and .zip, for the made-up domain ortega-lane.test."
+    },
+    {
+      "q": "Why do the demo IPs start with 192.0.2 or 203.0.113?",
+      "a": "Because they are ranges reserved for documentation (RFC 5737) that belong to no one. That way the demo does not point at any real company's IP."
+    },
+    {
+      "q": "What happens to fake mail using my domain once I reach p=reject?",
+      "a": "Providers that apply DMARC are told to reject it. That is the goal of the last stage: making domain spoofing stop working at those receivers."
+    },
+    {
+      "q": "Does DMARC stop spam from reaching my own inbox?",
+      "a": "No. DMARC protects your domain so others cannot use it when writing to third parties; spam you receive is filtered by your email provider."
+    },
+    {
+      "q": "Does moving to p=reject ensure my emails land in the inbox?",
+      "a": "No. Authenticated, aligned mail helps receivers trust it, but delivery also depends on reputation, content and each provider."
+    },
+    {
+      "q": "Can a domain have two DMARC records?",
+      "a": "It should not: there must be a single DMARC TXT record at _dmarc. With two, receivers may ignore the policy. That is why the plan edits the same record at each stage."
+    },
+    {
+      "q": "I don't know which services send email with my domain, how do I find out?",
+      "a": "With about 14 days of aggregate reports: they show every IP and provider that sent on behalf of your domain. The lab groups them into a sender inventory."
+    },
+    {
+      "q": "How do I know when I can go from 25% reject to 100% reject?",
+      "a": "When reports show that everything being rejected is spoofing and not legitimate mail. If a real sender shows up rejected, you step back to the previous stage."
+    },
+    {
+      "q": "Does DMARC also apply to my domain's subdomains?",
+      "a": "Yes, by default the domain's policy is inherited by subdomains unless the record sets a different one with the sp tag. It is worth checking before tightening."
+    },
+    {
+      "q": "Does DMARC need email to pass both SPF and DKIM?",
+      "a": "No. It is enough for one of them to pass and be aligned with the sender's domain. Still, it is best to have both set up correctly."
+    },
+    {
+      "q": "Does the lab also read DMARC forensic reports?",
+      "a": "No, it works with aggregate reports (RUA). Forensic or failure reports (ruf) carry details of specific messages and many providers do not send them."
+    },
+    {
+      "q": "Why go through quarantine before reaching reject?",
+      "a": "Because in quarantine failing mail usually goes to spam and can still be recovered; if a forgotten legitimate sender appears, the damage is smaller than with a rejection."
+    },
+    {
+      "q": "How do I know if someone is spoofing my domain to send emails?",
+      "a": "Aggregate reports show it as unknown IPs sending in your name with nothing aligned. In the demo, two unknown IPs sent 77 fake messages."
+    },
+    {
+      "q": "Does the staged DMARC plan work for a law firm or a small business?",
+      "a": "Yes, the process is the same for any domain. The demo simulates a fictional law firm sending from Google Workspace, newsletters, invoices and payments."
+    },
+    {
+      "q": "How much does it cost to have you take my domain to p=reject?",
+      "a": "The page does not publish a price. You can book a 15-minute call to talk about your domain and its senders."
+    },
+    {
+      "q": "What happens in the DMARC observe stage?",
+      "a": "You publish p=none with an rua address and collect 14 days of reports to see every sender before changing anything."
+    },
+    {
+      "q": "What tests does the DMARC lab code have?",
+      "a": "20 of 20 unit tests passing, covering the reader, XXE attacks, .gz and .zip files, size limits, the inventory, the plan and the page contrast."
+    },
+    {
+      "q": "Where is the DMARC record published in DNS?",
+      "a": "As a TXT record at the name _dmarc in front of your domain, for example _dmarc.ortega-lane.test in the demo."
+    },
+    {
+      "q": "Which senders in the demo domain were already aligned?",
+      "a": "Google Workspace, HubSpot, SendGrid, Stripe and Amazon SES were 100% aligned; only Mailchimp and QuickBooks still needed fixing."
+    },
+    {
+      "q": "What could go wrong if I jump straight from p=none to p=reject without reviewing reports?",
+      "a": "Legitimate mail from unaligned services, such as newsletters or invoices, could start getting rejected without warning. That is why the plan goes in stages with rules for moving on."
     }
   ],
   "/es/": [
@@ -49,6 +225,182 @@
     {
       "q": "¿ortega-lane.test es el dominio de un cliente real?",
       "a": "No. Es una demo con datos ficticios, con el dominio ortega-lane.test y rangos de IP de documentación; no es un proyecto de cliente."
+    },
+    {
+      "q": "¿Qué es DMARC explicado en palabras simples?",
+      "a": "Es un registro DNS con el que el dueño de un dominio dice a los proveedores de correo qué hacer con los mensajes que dicen venir de su dominio pero no pasan SPF ni DKIM alineados, y a dónde mandar los reportes."
+    },
+    {
+      "q": "¿Qué diferencia hay entre p=none, p=quarantine y p=reject en DMARC?",
+      "a": "Con p=none solo se observa y el correo que falla se entrega igual; con p=quarantine se pide tratarlo como sospechoso, normalmente mandarlo a spam; con p=reject se pide rechazarlo."
+    },
+    {
+      "q": "¿Por qué tener DMARC en p=none no protege mi dominio contra la suplantación?",
+      "a": "Porque p=none no pide hacer nada con el correo que falla: cualquiera puede seguir enviando correo haciéndose pasar por su dominio. Sirve para observar, no para bloquear."
+    },
+    {
+      "q": "¿Qué significa que un correo esté alineado en DMARC?",
+      "a": "Que el dominio del remitente visible (From) coincide con el dominio que firma con DKIM o con el dominio que pasa SPF. Pasar SPF o DKIM con otro dominio no basta para DMARC."
+    },
+    {
+      "q": "¿Qué diferencia hay entre SPF y DKIM?",
+      "a": "SPF dice qué servidores pueden enviar correo por un dominio; DKIM añade una firma criptográfica al mensaje que el receptor comprueba con una clave publicada en DNS. DMARC se apoya en los dos."
+    },
+    {
+      "q": "¿Por qué un servicio como Mailchimp puede pasar SPF y aun así fallar DMARC?",
+      "a": "Porque a menudo pasa SPF con el dominio propio del proveedor, no con el suyo, y entonces no hay alineación. En la demo, Mailchimp tenía 0 % de correo alineado."
+    },
+    {
+      "q": "¿Qué es un reporte agregado DMARC o RUA?",
+      "a": "Es un archivo XML que mandan los proveedores de correo al dominio con el resumen de lo que recibieron: qué IP enviaron, cuántos mensajes y si pasaron SPF, DKIM y DMARC. No incluye el contenido de los correos."
+    },
+    {
+      "q": "¿Cómo empiezo a recibir reportes DMARC de mi dominio?",
+      "a": "Publicando en _dmarc.su-dominio un TXT con p=none y una dirección rua=mailto: donde recibirlos. Es exactamente el registro de la etapa observar del plan."
+    },
+    {
+      "q": "¿Para qué sirve pct=25 en un registro DMARC?",
+      "a": "Pide aplicar la política solo a una parte del correo que falla. Si algo se rompe, afecta a una fracción y se vuelve atrás bajando un número."
+    },
+    {
+      "q": "¿Qué significan adkim=s y aspf=s en la última etapa de DMARC?",
+      "a": "Activan la alineación estricta: el dominio de DKIM o de SPF tiene que coincidir exactamente con el del remitente, sin aceptar subdominios. El plan los añade solo en la etapa final de rechazo al 100 %."
+    },
+    {
+      "q": "¿Cuáles son las seis etapas para pasar de p=none a p=reject?",
+      "a": "Observar, corregir, cuarentena al 25 %, cuarentena al 100 %, rechazo al 25 % y rechazo al 100 %. Cada una tiene su registro TXT y una regla para avanzar."
+    },
+    {
+      "q": "¿Cuánto tarda en total llevar un dominio a p=reject?",
+      "a": "No hay una fecha fija: cada etapa avanza solo cuando cumple su regla, y varias piden 14 días de datos limpios. Depende sobre todo de cuánto tarde en corregirse cada remitente."
+    },
+    {
+      "q": "¿Cómo se arregla un remitente marcado como por corregir en el inventario?",
+      "a": "Configurando SPF o DKIM para que se alinee con su dominio, normalmente activando en ese proveedor la autenticación de dominio para que firme DKIM con su dominio. Es la etapa corregir del plan."
+    },
+    {
+      "q": "¿Cómo distingue el laboratorio una suplantación de un remitente legítimo mal configurado?",
+      "a": "Si el proveedor no se reconoce y nada de su correo está alineado, se marca suplantación; si es un proveedor conocido por debajo del 98 % alineado, por corregir; desde el 98 %, alineado."
+    },
+    {
+      "q": "¿Qué servicios de envío de correo reconoce el inventario DMARC?",
+      "a": "Google Workspace, Microsoft 365, Zoho Mail, Mailchimp, SendGrid, Amazon SES, HubSpot, QuickBooks, Stripe y Mailgun, identificados por los dominios que firman DKIM o pasan SPF."
+    },
+    {
+      "q": "¿Sirve este plan DMARC si mi correo está en Microsoft 365 en vez de Google Workspace?",
+      "a": "Sí, el inventario reconoce Microsoft 365 igual que Google Workspace, y las etapas son las mismas: lo que cambia es cómo se configura DKIM en cada proveedor."
+    },
+    {
+      "q": "¿Qué mostraron los reportes DMARC del dominio demo?",
+      "a": "3.752 mensajes analizados, 73 % del correo legítimo alineado, 77 mensajes de suplantación desde dos IP desconocidas y 2 remitentes por corregir. Son datos ficticios."
+    },
+    {
+      "q": "¿Por qué el dominio demo no puede pasar todavía a cuarentena con 73 % alineado?",
+      "a": "Porque la regla pide al menos 98 % del correo legítimo alineado durante 14 días. Con 73 %, pasar a cuarentena mandaría a spam correo real de Mailchimp y QuickBooks."
+    },
+    {
+      "q": "¿Por qué el umbral para avanzar es 98 % alineado y no 100 %?",
+      "a": "Para dejar margen al correo reenviado, que a veces pierde la alineación aunque el remitente esté bien configurado. Exigir 100 % podría dejar el dominio atascado en p=none."
+    },
+    {
+      "q": "¿Por qué el reenvío de correo puede hacer fallar SPF?",
+      "a": "Porque al reenviar, el mensaje sale desde un servidor que no está en su SPF. DKIM suele sobrevivir si el mensaje no se modifica, por eso conviene que cada remitente firme DKIM alineado."
+    },
+    {
+      "q": "¿Es seguro abrir reportes DMARC que llegan de cualquier remitente?",
+      "a": "Hay que tratarlos con cuidado, porque un XML con entidades puede leer archivos o tumbar el proceso. El lector del laboratorio usa defusedxml sin DTD ni entidades externas y aplica límites de tamaño."
+    },
+    {
+      "q": "¿Cómo se protege el lector de reportes contra una bomba de compresión?",
+      "a": "Limita cada reporte a 20 MB descomprimido y solo acepta zip con un único XML dentro, así un archivo pequeño no puede inflarse hasta llenar la memoria."
+    },
+    {
+      "q": "¿El laboratorio DMARC sube mis reportes a algún servidor?",
+      "a": "No. La demo es un sitio estático sin servidor que no procesa datos de nadie en línea; los reportes reales se analizan en local o en el equipo del cliente."
+    },
+    {
+      "q": "¿El laboratorio DMARC es de código abierto y lo puedo ejecutar yo?",
+      "a": "Sí, el código es MIT y corre con Python; solo necesita defusedxml. El repositorio incluye los scripts para generar la demo y las pruebas."
+    },
+    {
+      "q": "¿De qué proveedores de correo vienen los reportes de la demo?",
+      "a": "Son reportes ficticios con formato de Google, Outlook y Yahoo, en XML, .gz y .zip, para el dominio inventado ortega-lane.test."
+    },
+    {
+      "q": "¿Por qué las IP de la demo empiezan por 192.0.2 o 203.0.113?",
+      "a": "Porque son rangos reservados para documentación (RFC 5737), que no pertenecen a nadie. Así la demo no señala la IP de ninguna empresa real."
+    },
+    {
+      "q": "¿Qué pasa con el correo falso que usa mi dominio cuando llego a p=reject?",
+      "a": "Los proveedores que aplican DMARC reciben la instrucción de rechazarlo. Esa es la meta de la última etapa: que suplantar el dominio deje de funcionar en esos receptores."
+    },
+    {
+      "q": "¿DMARC evita que me llegue spam a mi propia bandeja?",
+      "a": "No. DMARC protege su dominio para que otros no lo usen al escribir a terceros; el spam que usted recibe lo filtra su proveedor de correo."
+    },
+    {
+      "q": "¿Pasar a p=reject asegura que mis correos lleguen a la bandeja de entrada?",
+      "a": "No. Tener el correo autenticado y alineado ayuda a que los receptores confíen en él, pero la entrega también depende de la reputación, el contenido y cada proveedor."
+    },
+    {
+      "q": "¿Puede un dominio tener dos registros DMARC?",
+      "a": "No debe: tiene que haber un solo registro TXT DMARC en _dmarc. Con dos, los receptores pueden ignorar la política. Por eso el plan cambia el mismo registro en cada etapa."
+    },
+    {
+      "q": "No sé qué servicios envían correo con mi dominio, ¿cómo lo averiguo?",
+      "a": "Con los reportes agregados de unos 14 días: muestran cada IP y proveedor que envió en nombre de su dominio. El laboratorio los agrupa en un inventario de remitentes."
+    },
+    {
+      "q": "¿Cómo sé cuándo puedo pasar de rechazo al 25 % a rechazo al 100 %?",
+      "a": "Cuando los reportes muestran que todo lo rechazado es suplantación y no correo legítimo. Si aparece un remitente real rechazado, se vuelve a la etapa anterior."
+    },
+    {
+      "q": "¿DMARC se aplica también a los subdominios de mi dominio?",
+      "a": "Sí, por defecto la política del dominio se hereda en los subdominios, salvo que el registro fije otra con la etiqueta sp. Conviene revisarlo antes de endurecer."
+    },
+    {
+      "q": "¿DMARC necesita que el correo pase SPF y DKIM a la vez?",
+      "a": "No. Basta con que uno de los dos pase y esté alineado con el dominio del remitente. Aun así, conviene tener los dos bien configurados."
+    },
+    {
+      "q": "¿El laboratorio lee también los reportes forenses de DMARC?",
+      "a": "No, trabaja con los reportes agregados (RUA). Los forenses o de fallo (ruf) traen detalles de mensajes concretos y muchos proveedores no los envían."
+    },
+    {
+      "q": "¿Por qué pasar por cuarentena antes de llegar a rechazo?",
+      "a": "Porque en cuarentena el correo que falla suele ir a spam y todavía se puede recuperar; si aparece un remitente legítimo olvidado, el daño es menor que con un rechazo."
+    },
+    {
+      "q": "¿Cómo sé si alguien está suplantando mi dominio para enviar correos?",
+      "a": "Los reportes agregados lo muestran como IP desconocidas que envían en su nombre y no pasan nada alineado. En la demo, dos IP desconocidas enviaron 77 mensajes falsos."
+    },
+    {
+      "q": "¿Sirve el plan DMARC por etapas para un despacho de abogados o una empresa pequeña?",
+      "a": "Sí, el proceso es el mismo para cualquier dominio. La demo simula un bufete ficticio que envía desde Google Workspace, boletines, facturas y pagos."
+    },
+    {
+      "q": "¿Cuánto cuesta que me ayudes a llevar mi dominio a p=reject?",
+      "a": "La página no publica un precio. Puede agendar una llamada de 15 minutos para hablar de su dominio y de sus remitentes."
+    },
+    {
+      "q": "¿Qué se hace en la etapa de observar de DMARC?",
+      "a": "Se publica p=none con una dirección rua y se juntan 14 días de reportes para ver todos los remitentes antes de tocar nada."
+    },
+    {
+      "q": "¿Qué pruebas tiene el código del laboratorio DMARC?",
+      "a": "20 de 20 pruebas unitarias en verde que cubren el lector, ataques XXE, archivos .gz y .zip, límites de tamaño, el inventario, el plan y el contraste de la página."
+    },
+    {
+      "q": "¿Dónde se publica el registro DMARC en el DNS?",
+      "a": "Como registro TXT en el nombre _dmarc delante de su dominio, por ejemplo _dmarc.ortega-lane.test en la demo."
+    },
+    {
+      "q": "¿Qué remitentes del dominio demo ya estaban bien alineados?",
+      "a": "Google Workspace, HubSpot, SendGrid, Stripe y Amazon SES estaban al 100 % alineados; solo Mailchimp y QuickBooks quedaban por corregir."
+    },
+    {
+      "q": "¿Qué haría mal si paso directo de p=none a p=reject sin revisar los reportes?",
+      "a": "Correo legítimo de servicios sin alinear, como boletines o facturas, podría empezar a rechazarse sin aviso. Por eso el plan va por etapas y con reglas para avanzar."
     }
   ]
 }
